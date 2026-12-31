@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selamat Tahun Baru, Sayang</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--malam:#0b1f4d;--biru:#2f6bff;--muda:#a9d4ff;--kertas:#f4f9ff;--kuning:#ffe27a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0b1f4d}
+body{background:transparent!important;font-family:Nunito,sans-serif;background:#0b1f4d;color:var(--kertas);text-align:center;overflow-x:hidden}
+h1,h2,.cap{font-family:Gaegu,cursive}
+section{max-width:640px;margin:auto;padding:56px 20px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px}
+h1{font-size:clamp(2.8rem,12vw,5rem);line-height:1}
+h2{font-size:2.2rem;margin-bottom:24px}
+.bulan{width:110px;height:110px;border-radius:50%;background:var(--muda);position:relative;animation:goyang 3s ease-in-out infinite}
+.bulan:before{content:"◕ ‿ ◕";position:absolute;inset:0;display:grid;place-items:center;color:var(--malam);font-size:1.3rem}
+@keyframes goyang{50%{transform:translateY(-10px) rotate(6deg)}}
+button{font:700 1rem Nunito,sans-serif;background:var(--kuning);color:var(--malam);border:0;border-radius:40px;padding:14px 28px;cursor:pointer;box-shadow:0 5px 0 #c9a634}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #c9a634}
+.galeri{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+figure{background:var(--kertas);color:var(--malam);padding:8px 8px 10px;transform:rotate(-3deg)}
+figure:nth-child(even){transform:rotate(3deg)}
+.foto{aspect-ratio:1;background:var(--muda);display:grid;place-items:center;font-size:.85rem;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+.cap{font-size:1.25rem;margin-top:6px}
+.surat{background:var(--kertas);color:var(--malam);border-radius:18px;padding:26px;line-height:1.8;text-align:left;white-space:pre-line}
+canvas{position:fixed;inset:0;pointer-events:none}
+h1{animation:denyut 2.5s ease-in-out infinite;text-shadow:0 0 22px var(--biru)}
+h2{animation:ayun 3s ease-in-out infinite}
+@keyframes denyut{50%{transform:scale(1.05)}}
+@keyframes ayun{50%{transform:rotate(2deg) translateY(-6px)}}
+button{animation:denyut 1.6s infinite}
+figure{animation:foto 4s ease-in-out infinite}
+figure:nth-child(even){animation-delay:-2s}
+@keyframes foto{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-8px)}}
+.muncul{opacity:0;transform:translateY(60px) scale(.9);transition:.8s}
+.muncul.on{opacity:1;transform:none}
+.terbang{position:fixed;bottom:-40px;pointer-events:none;animation:naik linear forwards;z-index:5}
+@keyframes naik{to{transform:translateY(-115vh) rotate(360deg)}}
+.pita{overflow:hidden;white-space:nowrap;background:var(--kuning);color:var(--malam);font:700 1.4rem Gaegu,cursive;padding:8px 0;transform:rotate(-2deg)}
+.pita span{display:inline-block;animation:jalan 14s linear infinite}
+@keyframes jalan{to{transform:translateX(-50%)}}
+.kartu{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.balik{animation:none;box-shadow:none;background:none;padding:0;height:130px;perspective:700px;border-radius:18px}
+.balik:active{transform:none;box-shadow:none}
+.balik div{position:relative;height:100%;transform-style:preserve-3d;transition:.6s}
+.balik.on div{transform:rotateY(180deg)}
+.balik span{position:absolute;inset:0;display:grid;place-items:center;padding:12px;border-radius:18px;backface-visibility:hidden;background:var(--biru);color:#fff;font-size:2rem}
+.balik span+span{background:var(--kertas);color:var(--malam);font-size:1rem;transform:rotateY(180deg)}
+.harap li{list-style:none;border:2px dashed var(--muda);border-radius:40px;padding:12px;margin:12px 0;animation:geser 3s ease-in-out infinite}
+.harap li:nth-child(even){animation-direction:reverse}
+@keyframes geser{0%,100%{transform:translateX(-10px)}50%{transform:translateX(10px)}}
+.kado{font-size:6rem;background:none;box-shadow:none}
+.kado:active{box-shadow:none}
+#isi{font:700 1.6rem Gaegu,cursive;min-height:2em}
+.pilih{min-height:220px}
+#tidak{animation:none;background:var(--muda);position:relative;transition:.2s;margin-left:10px}
+figure{position:relative;border:3px dashed var(--biru);border-radius:12px;box-shadow:0 8px 18px #0006}
+figure:before{content:"";position:absolute;top:-10px;left:50%;width:60px;height:18px;margin-left:-30px;background:#ffe27acc;transform:rotate(-4deg);z-index:1}
+.stiker{position:absolute;font-style:normal;font-size:2.2rem;z-index:2;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff);animation:denyut 1.5s ease-in-out infinite}
+.s0{top:-16px;left:-12px}
+.s1{right:-12px;bottom:28px;animation-delay:-.7s}
+.latar{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(#050d2b,#13357f 55%,#3a6fd8)}
+.latar i{position:absolute;display:block}
+.aurora{width:90vmax;height:40vmax;left:-20vmax;border-radius:50%;filter:blur(50px);opacity:.45;animation:aurora 9s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate(30vw,8vh) rotate(18deg)}}
+.bintang{width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px #a9d4ff;animation:kelip 2s ease-in-out infinite}
+@keyframes kelip{50%{opacity:.15;transform:scale(.5)}}
+.jatuh{width:110px;height:2px;top:8%;left:100%;background:linear-gradient(90deg,#fff,transparent);transform:rotate(-25deg);animation:jatuh 6s linear infinite}
+@keyframes jatuh{0%{translate:0 0}25%,100%{translate:-130vw 60vh}}
+.awan{width:160px;height:46px;border-radius:50px;background:#a9d4ff33;left:-200px;animation:awan 30s linear infinite}
+.awan:before{content:"";position:absolute;width:70px;height:70px;border-radius:50%;background:inherit;left:40px;top:-32px}
+@keyframes awan{to{transform:translateX(calc(100vw + 260px))}}
+.kota{left:0;right:0;bottom:0;height:22vh;display:flex!important;align-items:flex-end;gap:3px}
+.kota i{position:static;flex:1;background:radial-gradient(circle,#ffe27a 1.5px,transparent 2px) 0 0/12px 16px,#071238}
+</style>
+</head>
+<body>
+<div class="latar" id="latar" aria-hidden="true"></div>
+<canvas id="langit"></canvas>
+<section class="hero">
+  <div class="bulan"></div>
+  <h1 id="judul"></h1>
+  <p id="sub"></p>
+  <button id="buka">Pencet dong 💙</button>
+</section>
+<section class="muncul"><h2>Kita di tahun ini</h2><div class="galeri" id="galeri"></div></section>
+<div class="pita"><span id="pita"></span></div>
+<section class="muncul"><h2>Alasan aku sayang kamu</h2><p>Pencet kartunya satu-satu</p><br><div class="kartu" id="kartu"></div></section>
+<section class="muncul"><h2>Surat kecil buat kamu</h2><div class="surat" id="surat"></div></section>
+<section class="muncul"><h2>Rencana kita di 2027</h2><ul class="harap" id="harap"></ul></section>
+<section class="muncul"><h2>Ada kado nih</h2><button class="kado" id="kado" aria-label="Buka kado">🎁</button><p id="isi">Pencet kadonya</p></section>
+<section class="muncul pilih"><h2>Mau bareng aku terus di 2027?</h2><button id="ya">Mau 💙</button><button id="tidak">Nggak</button></section>
+<section class="muncul"><button id="api">Nyalain kembang api 🎆</button></section>
+<audio id="lagu" loop></audio>
+
+<script>
+// ========== EDIT DI SINI AJA ==========
+const DATA = {
+  judul: "Selamat Tahun Baru 2027, Sayang!",
+  sub: "Ada sesuatu buat kamu. Gedein volumenya ya.",
+  lagu: "lagu.mp3",
+  // stiker tiap foto: [pojok kiri atas, pojok kanan bawah]
+  stiker: [["🎀","🐻"],["🌟","🐰"],["🦋","🍓"],["👑","🐱"],["🌸","🐣"],["✈️","🐼"],["🌙","🧸"],["💍","🐧"]],
+  foto: [
+    ["foto1.jpg", "Pas kamu lucu banget"],
+    ["foto2.jpg", "Hari favoritku"],
+    ["foto3.jpg", "Senyum andalan"],
+    ["foto4.jpg", "Kita berdua"],
+    ["foto5.jpg", "Gemes parah"],
+    ["foto6.jpg", "Jalan-jalan kita"],
+    ["foto7.jpg", "Muka ngantuk lucu"],
+    ["foto8.jpg", "Favorit selamanya"]
+  ],
+  surat: `Hai kamu,
+makasii sayangg udah nemenin akuu sampee sejauh inii dari tahun 2023 sampe 2026 inii, mungkin gaa begitu 
+mudah buat ngejalaninnya dan ada juga masalah² yang kita hadapi, ituu tidak begitu mudah, terus makasi banget 
+kamuu udah sabar samaa akuu, udahh pengertian samaa akuu, dann memberikan kasih sayangmu pada akuu, makasii 
+bangett sayangg, kamuu udah bisa ngadepin sikap aku yang begitu jelekk, maksii bangett pokoknya🥹🤍
+
+dann di tahun 2027 ini kita sama sama teruss yakk hingga tahun tahun berikutnya, kamuuu mau kan tetep samaa 
+akuu, teruss di 2027 nanti semoga kita dipermudah jalannya buat menghadapi kehidupan yang sebenarnya, akuu tetep
+disini kalo dunia kamu lagii capek sayanggg, emang sii kayanya nanti bakal sangat sulit buat ngadepinnya tapii 
+kitaa samaa² berjuang yukk buatt masaa depan kitaa dan impian kitaa, akuu selaluu sayangg kamuu dann selaluuu 
+mencintaimuu I LOVE YOU MOREE SAYANGG🫶🏻🤍
+
+Sayang kamu selalu 💙`,
+  pita: "Happy New Year 2027 💙 Sayang kamu banyak-banyak ✨ ",
+  alasan: ["Senyummu manis","Kamu sabar banget sama aku","Lucuu bangett cewe ini","Ngambekmu aja gemesin","Kamu selalu dengerin ceritaku","Cantik bangett sii"],
+  harapan: ["🍜 Kulineran tiap ada kesempatan","🎬 Nonton film bareng","🏖️ Liburan berdua","📸 Banyakin foto bareng","🤝 Berantemnya dikit aja"],
+  kado: "Voucher 1x jalan bareng, kamu yang pilih tempatnya! 🎟️",
+  jawaban: "Yeay! Resmi ya, gak boleh ditarik lagi 🥰"
+};
+// ======================================
+
+const $ = id => document.getElementById(id);
+$("judul").textContent = DATA.judul;
+$("sub").textContent = DATA.sub;
+$("lagu").src = DATA.lagu;
+
+DATA.foto.forEach(([file, teks], n) => {
+  const fig = document.createElement("figure");
+  const kotak = document.createElement("div");
+  kotak.className = "foto";
+  const img = new Image();
+  img.alt = teks;
+  img.onerror = () => kotak.textContent = "Taruh " + file;
+  img.src = file;
+  kotak.append(img);
+  const cap = document.createElement("figcaption");
+  cap.className = "cap";
+  cap.textContent = teks;
+  fig.append(kotak, cap);
+  DATA.stiker[n % DATA.stiker.length].forEach((emoji, i) => {
+    const st = document.createElement("i");
+    st.className = "stiker s" + i;
+    st.textContent = emoji;
+    st.setAttribute("aria-hidden", "true");
+    fig.append(st);
+  });
+  $("galeri").append(fig);
+});
+
+
+const c = $("langit"), x = c.getContext("2d");
+let titik = [], jalan = false;
+const ukur = () => { c.width = innerWidth; c.height = innerHeight; };
+ukur(); onresize = ukur;
+
+function ledak(){
+  const px = Math.random()*c.width, py = Math.random()*c.height*.6;
+  const warna = ["#ffe27a","#a9d4ff","#ffffff","#ff9ecb"][Math.random()*4|0];
+  for(let i=0;i<50;i++){
+    const a = i/50*6.283, v = 1+Math.random()*3;
+    titik.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,h:70,warna});
+  }
+  if(!jalan){ jalan = true; gambar(); }
+}
+function gambar(){
+  x.clearRect(0,0,c.width,c.height);
+  titik = titik.filter(t => t.h-- > 0);
+  titik.forEach(t => {
+    t.x += t.vx; t.y += t.vy; t.vy += .03;
+    x.globalAlpha = t.h/70; x.fillStyle = t.warna;
+    x.fillRect(t.x, t.y, 3, 3);
+  });
+  if(titik.length) requestAnimationFrame(gambar); else jalan = false;
+}
+const pesta = () => { for(let i=0;i<5;i++) setTimeout(ledak, i*350); };
+
+$("buka").onclick = () => {
+  $("lagu").play().catch(() => $("sub").textContent = "Lagunya belum ada: taruh lagu.mp3 di folder ini.");
+  pesta();
+  $("galeri").scrollIntoView({behavior:"smooth", block:"center"});
+};
+// suara kembang api dibikin langsung di browser (tanpa file)
+let ac;
+function bunyi(jeda){
+  const t = ac.currentTime + jeda;
+  // siulan naik
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.frequency.setValueAtTime(400, t);
+  o.frequency.exponentialRampToValueAtTime(1400, t+.35);
+  g.gain.setValueAtTime(.08, t);
+  g.gain.exponentialRampToValueAtTime(.001, t+.35);
+  o.connect(g).connect(ac.destination);
+  o.start(t); o.stop(t+.35);
+  // ledakan + kretek-kretek
+  const n = ac.sampleRate * 1.2 | 0, buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
+  for(let i=0;i<n;i++){
+    const sisa = 1 - i/n;
+    d[i] = (Math.random()*2-1) * (Math.pow(sisa,6) + (Math.random()<.004 ? sisa : 0));
+  }
+  const src = ac.createBufferSource(), f = ac.createBiquadFilter();
+  src.buffer = buf; f.type = "lowpass"; f.frequency.value = 3500;
+  src.connect(f).connect(ac.destination);
+  src.start(t+.35);
+}
+// suara "plup" bening tiap klik (kecuali tombol kembang api)
+addEventListener("click", e => {
+  if(e.target.closest("#api")) return;
+  ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+  ac.resume();
+  const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+  o.type = "sine";
+  o.frequency.setValueAtTime(420, t);
+  o.frequency.exponentialRampToValueAtTime(900, t+.09);
+  g.gain.setValueAtTime(.001, t);
+  g.gain.exponentialRampToValueAtTime(.18, t+.012);
+  g.gain.exponentialRampToValueAtTime(.001, t+.16);
+  o.connect(g).connect(ac.destination);
+  o.start(t); o.stop(t+.17);
+});
+$("api").onclick = () => {
+  ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+  ac.resume();
+  for(let i=0;i<5;i++){ bunyi(i*.35); setTimeout(ledak, i*350+350); }
+};
+
+$("pita").textContent = DATA.pita.repeat(8);
+DATA.alasan.forEach(t => {
+  const b = document.createElement("button");
+  b.className = "balik";
+  b.innerHTML = "<div><span>💙</span><span></span></div>";
+  b.querySelector("span+span").textContent = t;
+  b.onclick = () => b.classList.toggle("on");
+  $("kartu").append(b);
+});
+DATA.harapan.forEach(t => {
+  const li = document.createElement("li");
+  li.textContent = t;
+  $("harap").append(li);
+});
+
+// surat ngetik sendiri, bagian lain muncul pas discroll
+let ngetik = false;
+function ketik(){
+  const huruf = [...DATA.surat]; let i = 0;
+  const t = setInterval(() => {
+    $("surat").textContent += huruf[i++];
+    if(i >= huruf.length) clearInterval(t);
+  }, 35);
+}
+const lihat = new IntersectionObserver(list => list.forEach(e => {
+  if(!e.isIntersecting) return;
+  e.target.classList.add("on");
+  if(!ngetik && e.target.contains($("surat"))){ ngetik = true; ketik(); }
+}), {threshold:.15});
+document.querySelectorAll(".muncul").forEach(el => lihat.observe(el));
+
+function terbang(x){
+  const e = document.createElement("div");
+  e.className = "terbang";
+  e.textContent = ["💙","⭐","✨","🎈","🦋","❄️"][Math.random()*6|0];
+  e.style.left = (x ?? Math.random()*95) + "vw";
+  e.style.fontSize = 14 + Math.random()*22 + "px";
+  e.style.animationDuration = 5 + Math.random()*6 + "s";
+  document.body.append(e);
+  setTimeout(() => e.remove(), 11000);
+}
+setInterval(terbang, 450);
+addEventListener("click", e => { for(let i=0;i<4;i++) terbang(e.clientX/innerWidth*95); });
+
+$("kado").onclick = () => { $("kado").textContent = "🎉"; $("isi").textContent = DATA.kado; pesta(); };
+const kabur = () => $("tidak").style.transform = `translate(${Math.random()*160-80}px,${Math.random()*120-30}px)`;
+$("tidak").onpointerenter = kabur;
+$("tidak").onclick = kabur;
+$("ya").onclick = () => { $("ya").textContent = DATA.jawaban; pesta(); setTimeout(pesta, 1800); };
+
+// latar: aurora, bintang, bintang jatuh, awan, kota
+function hias(kelas, gaya, induk = $("latar")){
+  const el = document.createElement("i");
+  el.className = kelas; el.style.cssText = gaya;
+  induk.append(el); return el;
+}
+hias("aurora","top:5%;background:#38d6ff");
+hias("aurora","top:45%;background:#7b6bff;animation-delay:-4s");
+for(let i=0;i<70;i++) hias("bintang",`left:${Math.random()*100}%;top:${Math.random()*80}%;animation-delay:${-Math.random()*2}s`);
+hias("jatuh",""); hias("jatuh","top:30%;animation-delay:3s");
+hias("awan","top:18%"); hias("awan","top:55%;animation-delay:-15s");
+const kota = hias("kota","");
+[40,70,50,90,60,100,45,80,55,75,35,65].forEach(t => hias("", `height:${t}%`, kota));
+</script>
+</body>
+</html>
